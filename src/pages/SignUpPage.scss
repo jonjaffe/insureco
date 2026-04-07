@@ -1,0 +1,340 @@
+@use '../styles/tokens' as *;
+
+// ─── Page shell ───────────────────────────────────────────────────────────────
+.signup-page {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: var(--spacing-07) var(--spacing-05) var(--spacing-09);
+  background: linear-gradient(135deg, var(--field-background, #f4f4f4) 70.71%, var(--background-primary) 0%);
+}
+
+.signup-wrapper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 703px;
+  gap: 0;
+  background: var(--background-primary);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+// ─── Hero header ─────────────────────────────────────────────────────────────
+.signup-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 31px 32px 32px;
+  background: linear-gradient(135deg, #a2191f 70.71%, #da1e28 0%);
+  box-shadow: 0 4px 12px rgba(218, 30, 40, 0.15);
+  border-radius: 8px 8px 0 0;
+  text-align: center;
+}
+
+.signup-hero__title {
+  color: #fff;
+  font-family: Inter, -apple-system, Roboto, Helvetica, sans-serif;
+  font-size: clamp(20px, 4vw, 28px);
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.signup-hero__subtitle {
+  color: rgba(255, 255, 255, 0.95);
+  font-family: Inter, -apple-system, Roboto, Helvetica, sans-serif;
+  font-size: clamp(13px, 2.5vw, 16px);
+  font-weight: 400;
+  line-height: 1.5;
+  margin: 0;
+  max-width: 480px;
+}
+
+// ─── Progress breadcrumb panel ────────────────────────────────────────────────
+.signup-progress {
+  padding: 18px;
+  background: var(--field-background, #f4f4f4);
+  border-top: 1px solid var(--interactive-primary, #da1e28);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.1);
+
+  // Override StepBreadcrumb for this design
+  .step-breadcrumb {
+    gap: 0;
+  }
+
+  .step-breadcrumb__item {
+    border-top: 2px solid var(--border-subtle-contextual, #e0e0e0);
+    padding-top: 10px;
+    padding-right: 16px;
+
+    &--current {
+      border-top-color: var(--interactive-primary, #da1e28);
+    }
+
+    &--complete {
+      border-top-color: var(--interactive-primary, #da1e28);
+    }
+  }
+
+  .step-breadcrumb__line {
+    display: none; // Hide connector lines – the top border replaces them
+  }
+
+  .step-breadcrumb__marker {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+}
+
+// ─── Form body ────────────────────────────────────────────────────────────────
+.signup-form-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-top: 5px solid #fb0c0c;
+  background: var(--field-background, #f4f4f4);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+// ─── Step content ─────────────────────────────────────────────────────────────
+.signup-step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-06);
+  padding: 24px 24px 16px;
+}
+
+.signup-step__header {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-bottom: 1px solid #fc0404;
+  padding-bottom: 11px;
+}
+
+.signup-step__title {
+  font-family: Inter, -apple-system, Roboto, Helvetica, sans-serif;
+  font-size: clamp(18px, 3vw, 24px);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--text-primary, #000);
+  margin: 0 0 var(--spacing-04) 0;
+}
+
+.signup-step__desc {
+  font-family: Inter, -apple-system, Roboto, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--text-primary, #000);
+  margin: 0;
+}
+
+// ─── Form fields ──────────────────────────────────────────────────────────────
+.signup-fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-06);
+
+  // Ensure Carbon fields use full width
+  .cds--text-input-wrapper,
+  .cds--select,
+  .cds--number,
+  .cds--date-picker {
+    width: 100%;
+  }
+}
+
+// ─── Warning banner ───────────────────────────────────────────────────────────
+.signup-warning-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 24px;
+  background: #fff4b4;
+  border: 1px solid #000;
+  margin: 0 24px;
+  margin-top: 24px;
+}
+
+.signup-warning-banner__icon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.signup-warning-banner__msg {
+  flex: 1;
+  font-family: Inter, -apple-system, Roboto, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+  color: #946c00;
+}
+
+.signup-warning-banner__dismiss {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: Inter, -apple-system, Roboto, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 22px;
+  color: #946c00;
+  padding: 0;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// ─── Insurance tiles ──────────────────────────────────────────────────────────
+.signup-insurance-tiles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-04);
+}
+
+.signup-insurance-tile {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 16px;
+  width: 100%;
+  background: var(--background-primary, #fff);
+  border: 1px solid var(--border-subtle-contextual, #e0e0e0);
+  border-radius: 0;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover {
+    border-color: var(--interactive-primary, #da1e28);
+    box-shadow: 0 0 0 1px var(--interactive-primary, #da1e28);
+  }
+
+  &--selected {
+    border-color: var(--interactive-primary, #da1e28);
+    box-shadow: 0 0 0 2px var(--interactive-primary, #da1e28);
+  }
+
+  &__icons {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    color: var(--text-primary, #000);
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+
+  &__title {
+    font-family: Inter, -apple-system, Roboto, Helvetica, sans-serif;
+    font-size: clamp(16px, 2.5vw, 20px);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--text-primary, #000);
+  }
+
+  &__desc {
+    font-family: Inter, -apple-system, Roboto, Helvetica, sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.43;
+    color: var(--text-primary, #000);
+  }
+}
+
+// ─── Action buttons ───────────────────────────────────────────────────────────
+.signup-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--spacing-04);
+  padding: 26px 24px 25px;
+  border-top: 1px solid var(--interactive-primary, #da1e28);
+  flex-wrap: wrap;
+
+  // Cancel button – tertiary style
+  .signup-btn-cancel.cds--btn--tertiary {
+    border-color: var(--interactive-primary, #0f62fe);
+    color: var(--interactive-primary, #0f62fe);
+
+    &:hover {
+      background: var(--interactive-primary, #0f62fe);
+      color: #fff;
+    }
+  }
+
+  // Back button – secondary (dark charcoal)
+  .signup-btn-back.cds--btn--secondary {
+    background: #393939;
+    color: #fff;
+
+    &:hover {
+      background: #4c4c4c;
+    }
+  }
+
+  // Next/Submit button – primary red
+  .signup-btn-next.cds--btn--primary {
+    background: #da1e28;
+    color: #fff;
+
+    &:hover {
+      background: #b81922;
+    }
+  }
+}
+
+// ─── Responsive adjustments ───────────────────────────────────────────────────
+@media (max-width: 672px) {
+  .signup-page {
+    padding: var(--spacing-05) var(--spacing-04) var(--spacing-07);
+  }
+
+  .signup-hero {
+    padding: 24px 16px;
+  }
+
+  .signup-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+
+    .cds--btn {
+      width: 100%;
+      justify-content: space-between;
+    }
+  }
+
+  .signup-warning-banner {
+    margin: 16px 16px 0;
+  }
+
+  .signup-step {
+    padding: 16px 16px 12px;
+  }
+}
+
+@media (max-width: 320px) {
+  .signup-hero__title {
+    font-size: 18px;
+  }
+
+  .signup-insurance-tile__title {
+    font-size: 15px;
+  }
+}
