@@ -1,0 +1,327 @@
+@use '../../styles/tokens' as *;
+
+// ============================================
+// Vehicle Filter
+// ============================================
+
+.vehicle-filter {
+  width: 100%;
+}
+
+// ----------------------------------------
+// Trigger Button
+// ----------------------------------------
+
+.vehicle-filter__trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-05);
+  width: 100%;
+  padding: 11px var(--spacing-05);
+  border: 1px solid var(--border-interactive);
+  background: rgba(141, 141, 141, 0.12);
+  cursor: pointer;
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-md);
+  letter-spacing: 0.16px;
+  color: var(--interactive-primary);
+  transition: background var(--duration-fast-01) var(--easing-standard);
+
+  &:hover {
+    background: var(--background-hover);
+  }
+
+  &--open {
+    background: rgba(141, 141, 141, 0.18);
+  }
+
+  &--active {
+    border-color: var(--interactive-primary);
+  }
+}
+
+.vehicle-filter__trigger-icon {
+  flex-shrink: 0;
+  fill: currentColor;
+}
+
+.vehicle-filter__trigger-label {
+  flex: 1;
+  text-align: center;
+  font-weight: var(--font-weight-regular);
+  line-height: 18px;
+}
+
+.vehicle-filter__trigger-chevron {
+  flex-shrink: 0;
+  fill: currentColor;
+  transition: transform var(--duration-fast-01) var(--easing-standard);
+
+  &--rotated {
+    transform: rotate(180deg);
+  }
+}
+
+// ----------------------------------------
+// Cascading Panel
+// ----------------------------------------
+
+.vehicle-filter__panel {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid #939292;
+  border-top: none;
+  background: var(--background-primary);
+  width: 100%;
+  overflow: hidden;
+}
+
+// ----------------------------------------
+// Left: Category Navigation
+// ----------------------------------------
+
+.vehicle-filter__categories {
+  display: flex;
+  flex-direction: column;
+  width: 140px;
+  flex-shrink: 0;
+  align-self: stretch;
+  padding: var(--spacing-05) 0;
+  border-right: 1px solid rgba(141, 141, 141, 0.2);
+}
+
+.vehicle-filter__filter-by-label {
+  padding: 11px var(--spacing-05);
+  font-family: Inter, var(--font-family-sans);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  line-height: 16px;
+  color: var(--text-primary);
+  border-bottom: 1px solid rgba(141, 141, 141, 0.12);
+  background: var(--background-primary);
+}
+
+.vehicle-filter__category-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px var(--spacing-05);
+  width: 100%;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-regular);
+  line-height: 18px;
+  letter-spacing: 0.16px;
+  color: var(--text-primary);
+  text-align: left;
+  transition: background var(--duration-fast-01) var(--easing-standard);
+
+  &:hover {
+    background: var(--background-hover);
+  }
+
+  &--active {
+    background: var(--background-primary);
+    font-weight: var(--font-weight-semibold);
+  }
+}
+
+.vehicle-filter__category-name {
+  flex: 1;
+}
+
+.vehicle-filter__category-chevron {
+  flex-shrink: 0;
+  fill: var(--text-primary);
+}
+
+// ----------------------------------------
+// Right: Options
+// ----------------------------------------
+
+.vehicle-filter__options {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--background-primary);
+  min-width: 0;
+}
+
+.vehicle-filter__options-header {
+  padding: 11px var(--spacing-05);
+  font-family: Inter, var(--font-family-sans);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  line-height: 16px;
+  color: var(--text-primary);
+  border-bottom: 1px solid rgba(141, 141, 141, 0.12);
+  background: var(--background-primary);
+}
+
+.vehicle-filter__options-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-04);
+  padding: var(--spacing-05) var(--spacing-03);
+}
+
+.vehicle-filter__option-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-04);
+
+  // Override Carbon checkbox styles for theme support
+  .cds--checkbox-label {
+    font-family: var(--font-family-sans);
+    font-size: var(--font-size-md);
+    letter-spacing: 0.16px;
+    color: var(--text-primary) !important;
+  }
+
+  .cds--checkbox-label::before {
+    border-color: var(--text-primary) !important;
+  }
+}
+
+.vehicle-filter__option-count {
+  margin-left: auto;
+  padding-right: var(--spacing-05);
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-md);
+  letter-spacing: 0.16px;
+  color: var(--text-primary);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.vehicle-filter__no-options {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  padding: var(--spacing-03) 0;
+  margin: 0;
+}
+
+// ----------------------------------------
+// Clear All Column
+// ----------------------------------------
+
+.vehicle-filter__clear-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 0 var(--spacing-04);
+  background: var(--background-primary);
+  border-left: 1px solid rgba(141, 141, 141, 0.12);
+  flex-shrink: 0;
+}
+
+.vehicle-filter__clear-btn {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-md);
+  letter-spacing: 0.16px;
+  color: #939292;
+  padding: 0;
+  white-space: nowrap;
+  transition: color var(--duration-fast-01) var(--easing-standard);
+
+  &:hover:not(:disabled) {
+    color: var(--text-primary);
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.5;
+  }
+}
+
+// ----------------------------------------
+// Dark theme overrides
+// ----------------------------------------
+
+:root[data-carbon-theme="g90"],
+:root[data-carbon-theme="g100"] {
+  .vehicle-filter__panel {
+    border-color: var(--border-subtle);
+  }
+
+  .vehicle-filter__category-btn--active {
+    background: var(--background-secondary);
+  }
+
+  .vehicle-filter__options-header,
+  .vehicle-filter__filter-by-label {
+    background: var(--background-primary);
+  }
+
+  .vehicle-filter__options {
+    background: var(--background-primary);
+  }
+
+  .vehicle-filter__clear-col {
+    background: var(--background-primary);
+    border-left-color: var(--border-subtle);
+  }
+}
+
+// ----------------------------------------
+// Responsive
+// ----------------------------------------
+
+@media (max-width: 1056px) {
+  .vehicle-filter__panel {
+    flex-wrap: wrap;
+  }
+
+  .vehicle-filter__categories {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: var(--spacing-03) 0;
+    border-right: none;
+    border-bottom: 1px solid rgba(141, 141, 141, 0.2);
+  }
+
+  .vehicle-filter__filter-by-label {
+    width: 100%;
+    border-bottom: none;
+  }
+
+  .vehicle-filter__category-btn {
+    flex: 1;
+    min-width: 100px;
+    justify-content: center;
+    gap: var(--spacing-02);
+  }
+
+  .vehicle-filter__clear-col {
+    width: 100%;
+    border-left: none;
+    border-top: 1px solid rgba(141, 141, 141, 0.12);
+    padding: var(--spacing-03);
+    align-items: flex-end;
+  }
+}
+
+@media (max-width: 672px) {
+  .vehicle-filter__category-btn {
+    min-width: 80px;
+    padding: var(--spacing-03) var(--spacing-04);
+    font-size: var(--font-size-sm);
+  }
+
+  .vehicle-filter__options-list {
+    gap: var(--spacing-03);
+    padding: var(--spacing-04) var(--spacing-03);
+  }
+
+  .vehicle-filter__option-count {
+    font-size: var(--font-size-sm);
+  }
+}

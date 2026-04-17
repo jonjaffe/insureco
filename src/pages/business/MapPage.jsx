@@ -10,6 +10,7 @@ import {
 } from '@carbon/react';
 import { Building, CarFront } from '@carbon/icons-react';
 import MapView from '../../components/business/MapView';
+import VehicleFilter from '../../components/business/VehicleFilter';
 import { mockProperties, mockVehicles } from '../../data/businessMockData';
 import { formatCurrency } from '../../utils/businessHelpers';
 import './MapPage.scss';
@@ -23,10 +24,19 @@ export default function MapPage() {
 
   // State
   const [selectedAssetType, setSelectedAssetType] = useState('all');
+  const [vehicleFilters, setVehicleFilters] = useState({ status: [], vehicleType: [], department: [] });
 
-  // Show all properties and vehicles (no filtering)
+  // Filter vehicles based on selected filter values
+  const filteredVehicles = useMemo(() => {
+    return mockVehicles.filter((v) => {
+      const statusMatch = vehicleFilters.status.length === 0 || vehicleFilters.status.includes(v.status);
+      const typeMatch = vehicleFilters.vehicleType.length === 0 || vehicleFilters.vehicleType.includes(v.vehicleType);
+      const deptMatch = vehicleFilters.department.length === 0 || vehicleFilters.department.includes(v.department);
+      return statusMatch && typeMatch && deptMatch;
+    });
+  }, [vehicleFilters]);
+
   const filteredProperties = mockProperties;
-  const filteredVehicles = mockVehicles;
 
   // Calculate summary stats
   const stats = useMemo(() => {
@@ -137,6 +147,12 @@ export default function MapPage() {
             </div>
           </div>
         </Tile>
+
+        {/* Vehicle Filter */}
+        <VehicleFilter
+          vehicles={mockVehicles}
+          onFilterChange={setVehicleFilters}
+        />
       </Column>
     </Grid>
   );
