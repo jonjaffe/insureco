@@ -7,9 +7,8 @@ import {
   TableBody,
   TableCell,
   Button,
-  Pagination,
 } from '@carbon/react';
-import { ArrowUp, ArrowDown } from '@carbon/icons-react';
+import { ArrowUp, ArrowDown, ChevronLeft, ChevronRight } from '@carbon/icons-react';
 import { formatCurrency } from '../../utils/businessHelpers';
 import './AssetLedger.scss';
 
@@ -166,20 +165,32 @@ export default function AssetLedger({ assets }) {
         </Table>
       </div>
 
-      {/* Pagination */}
+      {/* Custom Pagination */}
       {sortedAssets.length > itemsPerPage && (
         <div className="pagination-wrapper">
-          <Pagination
-            backwardText="Previous page"
-            forwardText="Next page"
-            pageNumberText="Page Number"
-            pageSize={itemsPerPage}
-            pageSizeOptions={[10, 20, 50]}
-            pageSizeInputDisabled
-            pagesUnknown={false}
-            totalItems={sortedAssets.length}
-            onChange={({ page }) => setCurrentPage(page - 1)}
-          />
+          <div className="pagination-controls">
+            <button
+              className="pagination-button"
+              onClick={() => setCurrentPage(Math.max(0, currentPage - 1))}
+              disabled={currentPage === 0}
+              aria-label="Previous page"
+            >
+              <ChevronLeft size={16} />
+            </button>
+
+            <div className="pagination-info">
+              Page {currentPage + 1} of {Math.ceil(sortedAssets.length / itemsPerPage)}
+            </div>
+
+            <button
+              className="pagination-button"
+              onClick={() => setCurrentPage(Math.min(Math.ceil(sortedAssets.length / itemsPerPage) - 1, currentPage + 1))}
+              disabled={currentPage >= Math.ceil(sortedAssets.length / itemsPerPage) - 1}
+              aria-label="Next page"
+            >
+              <ChevronRight size={16} />
+            </button>
+          </div>
         </div>
       )}
 

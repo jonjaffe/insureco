@@ -148,6 +148,51 @@
     display: flex;
     justify-content: center;
     padding: var(--spacing-04);
+
+    .pagination-controls {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-03);
+      padding: var(--spacing-03) var(--spacing-04);
+      background: var(--background-tertiary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+
+      .pagination-button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        background: transparent;
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-sm);
+        color: var(--text-primary);
+        cursor: pointer;
+        transition: all 0.2s ease;
+
+        &:hover:not(:disabled) {
+          background: var(--background-hover);
+          border-color: var(--interactive-primary);
+          color: var(--interactive-primary);
+        }
+
+        &:disabled {
+          opacity: 0.5;
+          cursor: not-allowed;
+        }
+      }
+
+      .pagination-info {
+        padding: 0 var(--spacing-03);
+        font-size: var(--font-size-sm);
+        color: var(--text-secondary);
+        min-width: 140px;
+        text-align: center;
+        font-weight: var(--font-weight-semibold);
+      }
+    }
   }
 
   .ledger-summary {
