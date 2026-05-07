@@ -1,0 +1,200 @@
+---
+description: Financial Dashboard (IFAD) - Insurance Financial Analytics Dashboard implementation
+globs: src/pages/business/FinancialDashboard.*, src/components/financial/*
+alwaysApply: false
+---
+
+# Financial Dashboard (IFAD)
+
+## Overview
+
+The Financial Dashboard is an Insurance Financial Analytics Dashboard (IFAD) that provides a centralized financial overview for insurance portfolio managers. It enables monitoring of premium collections, claim payouts, and individual asset performance across Auto and Property sectors.
+
+**Route**: `/business/financial`
+**Location**: `src/pages/business/FinancialDashboard.jsx`
+
+## Features
+
+### 1. Summary Statistics (KPI Cards)
+Four key performance indicator cards displaying:
+- **Total Owed (YTD)**: Aggregate of all premiums due in the current fiscal year
+- **Total Claimed (YTD)**: Aggregate of all claims paid out or reserved
+- **Property Breakdown**: Total property premiums with claim amounts
+- **Auto Breakdown**: Total auto premiums with claim amounts
+
+Each KPI card shows:
+- Primary value (formatted as currency)
+- Trend indicator (up/down percentage)
+- Supporting subtext
+
+**Component**: `src/components/financial/KPICard.jsx`
+
+### 2. Expense Visualization (Chart)
+Multi-series visualization showing historical financial trends:
+- **Data Series**:
+  - Property Premiums (brand red)
+  - Property Claims (error red)
+  - Auto Premiums (success green)
+  - Auto Claims (warning yellow)
+- **Time Axis**: Monthly intervals for the past 12 months
+- **Interactivity**: Toggle series on/off to compare specific categories
+
+The chart uses a bar visualization with hover tooltips for detailed values.
+
+**Component**: `src/components/financial/FinancialChart.jsx`
+
+### 3. Asset Performance Ledger
+Detailed, sortable table bridging aggregate and individual policy data:
+
+**Columns**:
+- Asset Name: Property or vehicle identifier
+- Category: Auto or Property badge
+- Premium Due: Monthly premium amount
+- Due Date: Next payment/inspection date
+- Total Claims: Count of claims filed
+- Claim Amount: Total dollar amount of claims
+- Status: Active/Inactive/Pending status badge
+
+**Features**:
+- Sortable by clicking column headers
+- Pagination (10 items per page)
+- Summary statistics below table (total assets, total premium, total claims)
+- Color-coded rows (active assets highlighted)
+
+**Component**: `src/components/financial/AssetLedger.jsx`
+
+## Filters
+
+### View Type Filter
+- **Gross**: Shows raw financial figures without adjustments
+- **Net**: Shows adjusted figures (net of deductibles, etc.)
+
+### Category Filter
+- **All**: Combined data from Auto and Property
+- **Property**: Property insurance only
+- **Auto**: Auto insurance only
+
+Filters automatically update all KPI cards, chart, and ledger data.
+
+## Data Structure
+
+The dashboard uses mock data from `src/data/businessMockData.js`:
+- Properties (mockProperties)
+- Vehicles (mockVehicles)
+
+Each asset includes:
+- Premium information (monthlyPremium or premium)
+- Claims count (claimsCount)
+- Due dates (nextInspectionDate or renewalDate)
+- Status (Active/Inactive/Pending)
+- Category identification (type: 'property' or 'auto')
+
+## Component Architecture
+
+
+FinancialDashboard
+├── KPICard (4 instances)
+├── FinancialChart
+├── AssetLedger
+└── Filter Controls
+```
+
+### KPICard
+- Props: title, value, subtext, trend, trendValue, variant
+- Displays metric with optional trend indicator
+- Variants: 'primary' (for main KPIs) or 'secondary' (for category breakdowns)
+
+### FinancialChart
+- Props: categoryFilter
+- Shows 12-month historical trends
+- Toggle buttons for each data series
+- Responsive bar chart visualization
+
+### AssetLedger
+- Props: assets (array of combined property and vehicle objects)
+- Handles sorting, pagination, and filtering
+- Displays summary statistics
+
+## Styling
+
+All components use the InsureCo design tokens:
+
+**Color Usage**:
+- Primary metrics: `--interactive-primary` (brand red)
+- Claims/errors: `--color-error`
+- Property: Success green (`--color-success`)
+- Auto: Warning yellow (`--color-warning`)
+- Backgrounds: `--background-primary`, `--background-secondary`
+- Text: `--text-primary`, `--text-secondary`, `--text-tertiary`
+
+**Files**:
+- `src/pages/business/FinancialDashboard.scss` - Main page layout
+- `src/components/financial/KPICard.scss` - KPI card styling
+- `src/components/financial/FinancialChart.scss` - Chart styling
+- `src/components/financial/AssetLedger.scss` - Table styling
+
+All SCSS files use `@use '../../styles/tokens' as *;` for design token access.
+
+## Theme Support
+
+Dashboard is fully theme-aware:
+- ✅ Light mode (white theme)
+- ✅ Dark mode (g100 theme)
+- Uses semantic tokens that adapt to active theme
+- All components tested in both light and dark modes
+
+## Responsive Design
+
+- **Desktop**: Full feature set with optimal spacing
+- **Tablet**: Adjusted spacing and component sizing
+- **Mobile**: Stack layout, simplified visualizations, full-width elements
+
+Breakpoints:
+- Mobile: < 768px
+- Tablet: 768px - 1024px
+- Desktop: > 1024px
+
+## Future Enhancements (Phase 2+)
+
+Per the PRD roadmap:
+- **Phase 2**: Predictive Analytics - Forecasting claims based on historical patterns
+- **Phase 3**: Automated Communication - Premium reminders and claim status updates from the table
+
+## Drill-Down Logic (Future)
+
+The PRD requires clicking on asset rows to navigate to Asset Detail View showing:
+- Full claim history
+- Policy underwriting documents
+- Coverage limits
+- Supporting media (photos/documentation)
+
+This functionality is prepared for Phase 2 implementation.
+
+## Related Files
+
+- Navigation: `src/components/Layout.jsx` (added `/business/financial` route)
+- Routes: `src/App.jsx` (added FinancialDashboard import and route)
+- Data: `src/data/businessMockData.js` (properties and vehicles)
+- Utilities: `src/utils/businessHelpers.js` (formatCurrency, etc.)
+
+## Testing Checklist
+
+When modifying the Financial Dashboard:
+- [ ] Test in light mode
+- [ ] Test in dark mode
+- [ ] Test all filter combinations
+- [ ] Test sorting on each column
+- [ ] Test pagination
+- [ ] Test chart series toggle on/off
+- [ ] Verify mobile responsiveness
+- [ ] Check accessibility (keyboard navigation, ARIA labels)
+- [ ] Verify all currency values format correctly
+- [ ] Test with different data sizes (empty, small, large datasets)
+
+## Known Limitations
+
+- Chart uses mock data with simulated trends
+- Claim amounts are calculated as claimsCount × $2,500 average
+- No export/reporting functionality in Phase 1
+- Asset detail drill-down not yet implemented
+- No predictive analytics in Phase 1

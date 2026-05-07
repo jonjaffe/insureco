@@ -1,0 +1,88 @@
+@use '../../styles/tokens' as *;
+
+.kpi-card {
+  padding: var(--spacing-05);
+  background: var(--background-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-04);
+  transition: all 0.2s ease;
+
+  &:hover {
+    box-shadow: var(--shadow-02);
+    border-color: var(--border-interactive);
+  }
+
+  &.kpi-card--secondary {
+    background: var(--background-tertiary);
+    border-color: var(--border-subtle);
+  }
+
+  .kpi-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--spacing-03);
+
+    .kpi-title {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-semibold);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .kpi-trend {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-02);
+      padding: var(--spacing-01) var(--spacing-02);
+      border-radius: var(--radius-sm);
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-semibold);
+
+      &.kpi-trend--up {
+        background: rgba(36, 178, 107, 0.1); // Green tint
+        color: var(--color-success);
+
+        .kpi-trend-icon {
+          stroke: var(--color-success);
+        }
+      }
+
+      &.kpi-trend--down {
+        background: rgba(218, 30, 40, 0.1); // Red tint
+        color: var(--color-error);
+
+        .kpi-trend-icon {
+          stroke: var(--color-error);
+        }
+      }
+
+      .kpi-trend-icon {
+        flex-shrink: 0;
+      }
+
+      .kpi-trend-value {
+        white-space: nowrap;
+      }
+    }
+  }
+
+  .kpi-value {
+    margin: var(--spacing-02) 0;
+    color: var(--text-primary);
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+    word-break: break-word;
+  }
+
+  .kpi-subtext {
+    margin: 0;
+    color: var(--text-tertiary);
+    font-size: var(--font-size-sm);
+  }
+}

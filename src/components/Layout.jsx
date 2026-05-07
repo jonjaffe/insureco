@@ -71,6 +71,9 @@ export default function Layout({ children }) {
                   <HeaderMenuItem element={Link} to="/business/dashboard">
                     Overview
                   </HeaderMenuItem>
+                  <HeaderMenuItem element={Link} to="/business/financial">
+                    Financial Dashboard
+                  </HeaderMenuItem>
                   <HeaderMenuItem element={Link} to="/business/properties">
                     Properties
                   </HeaderMenuItem>
@@ -136,6 +139,13 @@ export default function Layout({ children }) {
                         onClick={isSideNavExpanded ? onClickSideNavExpand : undefined}
                       >
                         Overview
+                      </SideNavMenuItem>
+                      <SideNavMenuItem
+                        element={Link}
+                        to="/business/financial"
+                        onClick={isSideNavExpanded ? onClickSideNavExpand : undefined}
+                      >
+                        Financial Dashboard
                       </SideNavMenuItem>
                       <SideNavMenuItem
                         element={Link}

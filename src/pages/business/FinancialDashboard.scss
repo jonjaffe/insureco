@@ -1,0 +1,109 @@
+@use '../../styles/tokens' as *;
+
+.financial-dashboard {
+  padding: var(--spacing-05);
+
+  .dashboard-header {
+    margin-bottom: var(--spacing-07);
+    padding-bottom: var(--spacing-05);
+    border-bottom: 1px solid var(--border-subtle);
+
+    .dashboard-title {
+      margin: 0 0 var(--spacing-03) 0;
+      color: var(--text-primary);
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-semibold);
+    }
+
+    .dashboard-subtitle {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: var(--font-size-sm);
+    }
+  }
+
+  .filters-section {
+    margin-bottom: var(--spacing-07);
+    padding: var(--spacing-05);
+    background: var(--background-secondary);
+    border-radius: var(--radius-lg);
+    display: flex;
+    gap: var(--spacing-05);
+    flex-wrap: wrap;
+    align-items: center;
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-03);
+
+      .filter-label {
+        font-weight: var(--font-weight-semibold);
+        color: var(--text-primary);
+        font-size: var(--font-size-sm);
+      }
+
+      .filter-buttons {
+        display: flex;
+        gap: var(--spacing-02);
+
+        button {
+          min-width: 80px;
+        }
+      }
+    }
+  }
+
+  .kpi-cards-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-05);
+    margin-bottom: var(--spacing-07);
+  }
+
+  .chart-section {
+    margin-bottom: var(--spacing-07);
+  }
+
+  .ledger-section {
+    margin-bottom: var(--spacing-07);
+
+    .section-title {
+      margin: 0 0 var(--spacing-02) 0;
+      color: var(--text-primary);
+      font-size: var(--font-size-md);
+      font-weight: var(--font-weight-semibold);
+    }
+
+    .section-subtitle {
+      margin: 0 0 var(--spacing-05) 0;
+      color: var(--text-secondary);
+      font-size: var(--font-size-sm);
+    }
+  }
+
+  @media (max-width: 768px) {
+    padding: var(--spacing-04);
+
+    .filters-section {
+      flex-direction: column;
+      align-items: flex-start;
+
+      .filter-group {
+        width: 100%;
+
+        .filter-buttons {
+          width: 100%;
+
+          button {
+            flex: 1;
+          }
+        }
+      }
+    }
+
+    .kpi-cards-section {
+      grid-template-columns: 1fr;
+    }
+  }
+}

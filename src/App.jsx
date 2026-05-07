@@ -11,6 +11,7 @@ import ThemePreviewPage from "./pages/ThemePreviewPage";
 import ProgressIndicatorPreview from "./pages/ProgressIndicatorPreview";
 import BusinessComingSoon from "./pages/business/BusinessComingSoon";
 import BusinessDashboard from "./pages/business/BusinessDashboard";
+import FinancialDashboard from "./pages/business/FinancialDashboard";
 import PropertiesPage from "./pages/business/PropertiesPage";
 import PropertyDetailPage from "./pages/business/PropertyDetailPage";
 import AddPropertyPage from "./pages/business/AddPropertyPage";
@@ -37,6 +38,7 @@ export default function App() {
         {/* Business Routes */}
         <Route path="/business" element={<Navigate to="/business/dashboard" replace />} />
         <Route path="/business/dashboard" element={<BusinessDashboard />} />
+        <Route path="/business/financial" element={<FinancialDashboard />} />
         <Route path="/business/properties" element={<PropertiesPage />} />
         <Route path="/business/properties/add" element={<AddPropertyPage />} />
         <Route path="/business/properties/:propertyId" element={<PropertyDetailPage />} />
