@@ -174,6 +174,7 @@ export default function AssetLedger({ assets }) {
             forwardText="Next page"
             pageNumberText="Page Number"
             pageSize={itemsPerPage}
+            pageSizeOptions={[10, 20, 50]}
             pageSizeInputDisabled
             pagesUnknown={false}
             totalItems={sortedAssets.length}
