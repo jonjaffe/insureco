@@ -31,8 +31,9 @@ export default function Layout({ children }) {
   const navigate = useNavigate();
   const location = useLocation();
 
-  // Remove padding for landing page
+  // Remove padding for landing page and sign-up page (full-bleed designs)
   const isLandingPage = location.pathname === '/';
+  const isSignUpPage = location.pathname === '/signup';
 
   return (
     <HeaderContainer
@@ -202,7 +203,7 @@ export default function Layout({ children }) {
               className="cds--content"
               style={{
                 minHeight: "100vh",
-                padding: isLandingPage ? 0 : undefined
+                padding: (isLandingPage || isSignUpPage) ? 0 : undefined
               }}
             >
               {children}

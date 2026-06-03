@@ -1,5 +1,5 @@
 ---
-description: Seven-step sign-up flow implementation with mobile-first design
+description: Multi-step sign-up flow implementation matching Figma design
 globs:
   - "src/pages/SignUpPage.jsx"
   - "src/pages/SignUpPage.scss"
@@ -181,7 +181,7 @@ From `@carbon/icons-react`:
 
 ### Mobile-First Breakpoints
 
-```scss
+
 // Base styles: Mobile (< 672px)
 // Tablet: 672px - 1055px
 // Desktop: 1056px+
