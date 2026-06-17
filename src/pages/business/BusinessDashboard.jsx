@@ -99,6 +99,20 @@ export default function BusinessDashboard() {
 
           <ClickableTile
             className="action-tile"
+            onClick={() => navigate('/business/financial-analytics')}
+          >
+            <div className="action-icon">
+              <DocumentAdd size={24} />
+            </div>
+            <div className="action-content">
+              <h4>Financial Analytics</h4>
+              <p>View premium & claims analysis</p>
+            </div>
+            <ArrowRight size={20} className="action-arrow" />
+          </ClickableTile>
+
+          <ClickableTile
+            className="action-tile"
             onClick={() => navigate('/business/file-claim')}
           >
             <div className="action-icon">

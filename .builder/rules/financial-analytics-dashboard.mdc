@@ -1,0 +1,343 @@
+---
+description: Financial Analytics Dashboard implementation guide
+globs: src/pages/business/FinancialAnalyticsDashboard.*
+alwaysApply: false
+---
+
+# Financial Analytics Dashboard (IFAD)
+
+## Overview
+
+The Financial Analytics Dashboard is a comprehensive financial analysis tool for insurance portfolio managers. It provides high-level visibility into premium collections, claim payouts, and individual asset performance across Auto and Property sectors.
+
+**Route**: `/business/financial-analytics`  
+**Files**:
+- `src/pages/business/FinancialAnalyticsDashboard.jsx` - Main component
+- `src/pages/business/FinancialAnalyticsDashboard.scss` - Styling
+
+## Features Implemented
+
+### 1. Summary Statistics (KPI Tiles)
+
+Four key performance indicator cards at the top of the dashboard:
+
+#### Total Owed (Year-to-Date)
+- Displays aggregate of all premiums due in the current fiscal year
+- Broken down by Property and Auto categories
+- Shows full monetary value
+
+#### Total Claimed (Year-to-Date)
+- Displays aggregate of all claims paid out or reserved
+- Broken down by Property and Auto categories
+- Shows claim costs across the portfolio
+
+#### Loss Ratio
+- Calculated as: (Total Claims / Total Premiums) × 100
+- Displays percentage
+- Shows status indicator (normal/alert) based on 50% threshold
+- Helps identify portfolios with high claim activity
+
+#### Total Assets
+- Counts all properties and vehicles in the portfolio
+- Shows breakdown between Properties and Vehicles
+- Quick reference for portfolio size
+
+### 2. Filtering Controls
+
+The dashboard supports interactive filtering:
+
+#### Display Toggle (Gross vs. Net)
+- Dropdown to switch between Gross and Net views
+- Currently toggles state but can be extended for actual calculations
+- Net view would subtract deductibles and adjustments
+
+#### Region Filter
+- Dropdown to filter by state/region
+- Default "All Regions" shows complete portfolio
+- Dynamically populated from asset data
+- Affects all dashboard statistics and tables
+
+### 3. Expense Visualization (Chart Section)
+
+Historical trends visualization showing:
+
+**Data Series** (last 6 months):
+- Property Premiums (full opacity green)
+- Property Claims (full opacity red)
+- Auto Premiums (reduced opacity green)
+- Auto Claims (reduced opacity red)
+
+**Features**:
+- Grouped bar chart layout for easy comparison
+- Grid lines for reference
+- Labeled axes (currency and months)
+- Interactive legend with color-coded items
+- Y-axis: $0 to $40k scale
+- X-axis: Month labels (Jan-Jun)
+
+**Interactivity**:
+- SVG-based implementation for crisp rendering
+- Responsive sizing
+- Clean, professional appearance
+- Color palette follows financial indicators (green=premiums, red=claims)
+
+### 4. Asset Performance Ledger (Data Table)
+
+Detailed, sortable table showing individual assets:
+
+**Columns**:
+- **Asset ID/Name**: Property or vehicle identifier (e.g., "Downtown Office Building" or "2022 Freightliner")
+- **Category**: Indicator for Auto or Property (with color-coded badges)
+- **Premium Due**: Next upcoming payment amount in dollars
+- **Due Date**: Calendar date for next premium payment (formatted as MM/DD/YYYY)
+- **Total Claims**: Lifecycle count of claims for that asset
+- **Loss Ratio**: Percentage calculated as (Claim Amount / Premium) × 100
+  - Highlighted in red if >50%
+  - Highlighted in green if ≤50%
+- **Action**: "View" button that drills down to asset detail page
+
+**Sorting**:
+- Default sort: Highest Claims first (identifies underperforming assets)
+- Clicking column headers will enable sorting by Due Date (for collections management)
+- Can be extended to support all column sorts
+
+**Features**:
+- Hover states for better interactivity
+- Color-coded category badges (green for Property, blue for Auto)
+- Responsive table design
+- Row-level click navigation
+
+### 5. Drill-Down Logic
+
+Master-Detail navigation pattern:
+
+**Action**: 
+- Clicking the "View" button on any asset row navigates to detailed view
+- Properties navigate to: `/business/properties/{propertyId}`
+- Vehicles navigate to: `/business/fleet/{vehicleId}`
+
+**Detail Views** (existing pages):
+- Show full history of claims filed for that asset
+- Display policy underwriting documents
+- Show coverage limits and deductible information
+- Include supporting media (photos/documentation)
+
+**Navigation**:
+- "Back to Dashboard" button returns to financial analytics dashboard
+- Maintains user flow and context
+
+## Data Structure
+
+### Asset Object
+
+
+{
+  id: string,              // PROP-XXXX-XXX or VEH-XXXX-XXX
+  name: string,            // Display name
+  category: 'Property' | 'Auto',
+  premiumDue: number,      // Monthly premium amount
+  dueDate: string,         // ISO date format
+  totalClaims: number,     // Count of claims
+  claimAmount: number,     // Total claim dollars
+  status: string,          // 'Active', 'Pending', etc.
+  region: string,          // State abbreviation
+}
+```
+
+### Summary Statistics Object
+
+```javascript
+{
+  totalOwed: number,       // Sum of all premiums
+  totalClaimed: number,    // Sum of all claims
+  propertyOwed: number,    // Property premiums only
+  autoOwed: number,        // Auto premiums only
+  propertyClaimed: number, // Property claims only
+  autoClaimed: number,     // Auto claims only
+}
+```
+
+## State Management
+
+The component uses React hooks:
+
+```javascript
+const [grossNetToggle, setGrossNetToggle] = useState('gross');  // Display mode
+const [regionFilter, setRegionFilter] = useState('all');        // Region filter
+```
+
+**useMemo** is used for:
+- `allAssets`: Combining and filtering properties and vehicles
+- `stats`: Calculating summary statistics
+- `sortedAssets`: Sorting assets by claims
+- `monthlyData`: Chart data (currently static, can be made dynamic)
+- `uniqueRegions`: Available regions for dropdown
+
+## Color Palette
+
+The dashboard uses the global design token color system:
+
+- **Premiums** (Revenue): `var(--color-success-60)` and `var(--color-success-50)`
+- **Claims** (Expenses): `var(--color-danger-60)` and `var(--color-danger-50)`
+- **Info**: `var(--color-info-60)`
+- **Primary Interactive**: `var(--interactive-primary)`
+- **Text**: `var(--text-primary)`, `var(--text-secondary)`
+- **Backgrounds**: `var(--background-primary)`, `var(--background-secondary)`
+- **Borders**: `var(--border-subtle)`, `var(--border-strong)`
+
+This ensures the dashboard is theme-aware (light and dark modes) and follows the InsureCo design system.
+
+## Styling Approach
+
+The dashboard uses SCSS with:
+- Global design tokens for all colors, spacing, and sizing
+- Responsive breakpoints for mobile, tablet, and desktop
+- Grid layout for flexible column arrangement
+- Proper spacing and visual hierarchy
+
+**Key SCSS Features**:
+- KPI tiles with left border accent color
+- Hover states for table rows
+- Color-coded badges for categories
+- Chart SVG with responsive sizing
+- Mobile-responsive filter controls
+
+## Responsive Design
+
+The dashboard is optimized for desktop and tablet views:
+
+**Desktop** (lg: 16 columns):
+- Full layout with all sections visible
+- 4-column KPI tile layout
+- Full-width chart and table
+
+**Tablet** (md: 8 columns):
+- Adjusted column widths
+- Stacked layout where appropriate
+- Touch-friendly interface
+
+**Mobile** (sm: 4 columns):
+- Single column layout for KPI tiles
+- Simplified filter controls
+- Responsive chart sizing
+
+## Integration Points
+
+### Connected Components
+- Uses Carbon Design System components: Grid, Column, Tile, Table, Button, Select, Heading
+- Uses Carbon Icons for navigation (ChevronRight)
+- Integrates with React Router for navigation
+
+### Data Sources
+- `mockProperties` from `src/data/businessMockData.js`
+- `mockVehicles` from `src/data/businessMockData.js`
+
+### Helper Functions
+- `formatCurrency()` - Format monetary values
+- `formatDate()` - Format date strings
+
+### Navigation
+- Links to asset detail pages via React Router
+- Back button to `/business/dashboard`
+- Integration with Business Dashboard
+
+## Future Enhancements (Roadmap)
+
+### Phase 2: Predictive Analytics
+- Forecasting of future claims based on historical patterns
+- Risk factor analysis
+- Trend predictions
+
+### Phase 3: Automated Communication
+- Premium reminder triggers
+- Claim status update triggers
+- Direct communication from asset table
+
+## Testing Checklist
+
+- [ ] Load dashboard and verify all KPI tiles display correctly
+- [ ] Test Gross/Net toggle (state changes visible)
+- [ ] Test Region filter (stats update appropriately)
+- [ ] Verify chart renders correctly with all 4 data series
+- [ ] Click View button on table rows (navigates to detail page)
+- [ ] Verify Back to Dashboard button works
+- [ ] Test responsive layout on mobile/tablet
+- [ ] Verify in both light and dark themes
+- [ ] Check that all currency values format correctly
+- [ ] Verify loss ratio calculations are accurate
+- [ ] Check hover states on table rows
+- [ ] Test with different numbers of assets (empty, many, etc.)
+
+## Common Issues & Solutions
+
+### Chart Not Rendering
+- Check that SVG namespace is properly defined
+- Verify color variables are defined in tokens
+- Check browser console for any SVG-related errors
+
+### Table Not Sorting
+- Ensure assets are properly sorted in useMemo
+- Verify date formatting matches expected format
+- Check sort comparison logic
+
+### Filtering Not Working
+- Verify region filter is updating allAssets
+- Check that assets have region field populated
+- Verify dropdown is properly connected to state
+
+### Navigation Issues
+- Confirm routes exist in App.jsx
+- Verify asset IDs are correctly prefixed (PROP- or VEH-)
+- Check useNavigate hook is properly imported
+
+## Code Organization
+
+```
+FinancialAnalyticsDashboard.jsx
+├── Imports
+├── Component Declaration
+├── State Management (useState)
+├── Computed Values (useMemo)
+│   ├── allAssets
+│   ├── stats
+│   ├── monthlyData (chart)
+│   ├── sortedAssets
+│   └── uniqueRegions
+├── JSX Structure
+│   ├── Header
+│   ├── Filters
+│   ├── KPI Tiles (4)
+│   ├── Chart Section
+│   ├── Table Section
+│   └── Back Button
+└── Export
+
+FinancialAnalyticsDashboard.scss
+├── Dashboard Container
+├── Header Styles
+├── Filter Controls
+├── KPI Tile Styles
+├── Chart Styles
+├── Table Styles
+└── Responsive Breakpoints
+```
+
+## Best Practices
+
+1. **Always use global design tokens** for colors, spacing, and sizing
+2. **Test in both light and dark themes** to ensure contrast and readability
+3. **Use formatCurrency and formatDate** helpers for consistent formatting
+4. **Maintain responsive layout** across all breakpoints
+5. **Keep state management simple** with useState/useMemo
+6. **Use semantic HTML** for accessibility (table elements, heading hierarchy)
+7. **Document changes** to this file when extending features
+8. **Test navigation** thoroughly when adding new routes
+
+## Related Files
+
+- `.builder/rules/component-structure.mdc` - Component organization guidelines
+- `.builder/rules/design-tokens.mdc` - Available design tokens
+- `.builder/rules/theme-contrast-guidelines.mdc` - Theme accessibility guidelines
+- `src/pages/business/BusinessDashboard.jsx` - Parent dashboard with navigation link
+- `src/data/businessMockData.js` - Mock data source
+- `src/utils/businessHelpers.js` - Utility functions
